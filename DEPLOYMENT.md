@@ -1,10 +1,10 @@
 # 部署到 Deno 的步骤
 
-1. 在本地构建项目（Node 执行）：
+1. 在本地生成静态项目（Node 执行）：
 
 ```bash
-npm ci
-npm run build
+npm install
+npm run generate
 ```
 
 2. 本地用 Deno 测试静态文件服务：
