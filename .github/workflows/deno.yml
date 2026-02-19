@@ -1,0 +1,29 @@
+name: build & deploy
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.x
+      - name: install node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: npm install & build
+        run: npm ci && npm run build
+      - name: commit build output
+        run: |
+          git config user.name 'github-actions'
+          git config user.email 'actions@github.com'
+          git add .output/public || true
+          git commit -m 'build output' || true
+          git push
+      - name: deploy to deno
+        run: deno deploy --project=<your‑project‑id> server.ts
+        env:
+          DENO_DEPLOY_TOKEN: ${{ secrets.DENO_DEPLOY_TOKEN }}
