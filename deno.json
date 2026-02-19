@@ -1,0 +1,7 @@
+{
+  "importMap": "import_map.json",
+  "tasks": {
+    "build": "npm ci && npm run build",
+    "serve": "deno run --allow-net --allow-read server.ts"
+  }
+}
